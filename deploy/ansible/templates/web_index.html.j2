@@ -13,7 +13,7 @@
     <div class="card">
       <h1>Welcome to {{ server_label | default(inventory_hostname) }}</h1>
       <p class="tag">IP: {{ ansible_default_ipv4.address | default(private_ip) }}</p>
-      <p>This is the web node serving on port 80.</p>
+      <p>This is the web node serving on port {{ http_port }}.</p>
     </div>
   </body>
 </html>

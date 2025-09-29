@@ -11,6 +11,8 @@ loadbalancer ansible_host=${openstack_networking_floatingip_v2.fip_lb.address} a
 [all:vars]
 ansible_ssh_private_key_file=${var.identity_file}
 ansible_ssh_common_args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
+http_port=${var.http_port}
+lb_port=${var.lb_port}
 EOT
   depends_on = [
     openstack_networking_floatingip_associate_v2.assoc_web,
