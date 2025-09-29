@@ -52,10 +52,22 @@ variable "flavor_id" {
   default     = "c1-r1-d10"
 }
 
-variable "key_pair" {
+variable "key_name" {
   description = "OpenStack keypair name"
   type        = string
   default     = "sv222rr-keypair"
+}
+
+variable "identity_file" {
+  description = "OpenStack identity file"
+  type        = string
+  default     = "~/.ssh/sv222rr-keypair.pem"
+}
+
+variable "ansible_user" {
+  description = "Ansible user"
+  type        = string
+  default     = "ubuntu"
 }
 
 variable "floating_ip_pool" {

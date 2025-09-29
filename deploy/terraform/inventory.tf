@@ -3,13 +3,13 @@ resource "local_file" "ansible_inventory" {
   filename = "${path.module}/../ansible/inventory.ini"
   content  = <<EOT
 [webservers]
-${join("\n", [for name, fip in openstack_networking_floatingip_v2.fip_web : "${name} ansible_host=${fip.address} ansible_user=ubuntu private_ip=${openstack_networking_port_v2.port_web[name].all_fixed_ips[0]} server_label=${name}"])}
+${join("\n", [for name, fip in openstack_networking_floatingip_v2.fip_web : "${name} ansible_host=${fip.address} ansible_user=${var.ansible_user} private_ip=${openstack_networking_port_v2.port_web[name].all_fixed_ips[0]} server_label=${name}"])}
 
 [lb]
-loadbalancer ansible_host=${openstack_networking_floatingip_v2.fip_lb.address} ansible_user=ubuntu
+loadbalancer ansible_host=${openstack_networking_floatingip_v2.fip_lb.address} ansible_user=${var.ansible_user}
 
 [all:vars]
-ansible_ssh_private_key_file=~/.ssh/sv222rr-keypair.pem
+ansible_ssh_private_key_file=${var.identity_file}
 ansible_ssh_common_args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
 EOT
   depends_on = [
