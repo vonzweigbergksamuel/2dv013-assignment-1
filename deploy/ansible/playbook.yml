@@ -34,7 +34,7 @@
 
     - name: Ensure nginx default site serves /var/www/html
       template:
-        src: templates/web_default
+        src: templates/web_default.j2
         dest: /etc/nginx/sites-available/default
       notify:
         - Restart nginx
