@@ -15,7 +15,7 @@ The script will:
 
 Tear down:
 ```bash
-(cd deploy/terraform && terraform destroy -auto-approve)
+cd deploy/terraform && terraform destroy -auto-approve
 ```
 
 
