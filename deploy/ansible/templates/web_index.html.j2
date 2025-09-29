@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ server_label | default(inventory_hostname) }}</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; }
+      .card { border: 1px solid #ddd; border-radius: 8px; padding: 1.25rem; max-width: 640px; }
+      .tag { display: inline-block; background: #eef; color: #334; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.85rem; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Welcome to {{ server_label | default(inventory_hostname) }}</h1>
+      <p class="tag">IP: {{ ansible_default_ipv4.address | default(private_ip) }}</p>
+      <p>This is the web node serving on port 80.</p>
+    </div>
+  </body>
+</html>
+
+

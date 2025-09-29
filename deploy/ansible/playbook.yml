@@ -1,0 +1,82 @@
+---
+- name: A ping to all servers
+  hosts: webservers
+  tasks:
+    - name: Plain ping
+      ping:
+        data: "pong ping pong ping pong"
+      register: data_struct
+
+    - name: Print return of ping
+      debug:
+        msg: "{{ data_struct.ping }}"
+
+- name: Install and configure our nginx webservers
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Start nginx
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy distinct index.html per server (using host var server_label)
+      template:
+        src: templates/web_index.html.j2
+        dest: /var/www/html/index.html
+
+    - name: Ensure nginx default site serves /var/www/html
+      template:
+        src: templates/web_default
+        dest: /etc/nginx/sites-available/default
+      notify:
+        - Restart nginx
+
+  handlers:
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted
+
+- name: Install and configure nginx load balancer
+  hosts: lb
+  become: yes
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Start nginx
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy load balancer site config (round-robin on 8082)
+      template:
+        src: templates/nginx_lb.conf.j2
+        dest: /etc/nginx/sites-available/lb
+      notify:
+        - Restart nginx
+
+    - name: Enable load balancer site
+      file:
+        src: /etc/nginx/sites-available/lb
+        dest: /etc/nginx/sites-enabled/lb
+        state: link
+        force: yes
+
+  handlers:
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted
